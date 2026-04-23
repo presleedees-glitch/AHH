@@ -1,0 +1,46 @@
+name: Build QMOD
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-qmod:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare files
+        run: |
+          mkdir -p qmod_root/lib
+          # copy your build outputs into qmod_root/lib
+          cp -r build_output/MyMod.dll qmod_root/lib/
+          # ensure mod.json is present and UTF-8 encoded
+          cp mod.json qmod_root/mod.json
+
+      - name: Create qmod archive
+        run: |
+          cd qmod_root
+          zip -r ../mymod.qmod ./*
+      
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mymod.qmod
+          path: mymod.qmod
+
+      - name: Create GitHub Release and attach qmod
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Upload release asset
+        uses: softprops/action-gh-release@v1
+        with:
+          files: mymod.qmod
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
