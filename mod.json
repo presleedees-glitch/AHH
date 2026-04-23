@@ -1,0 +1,13 @@
+{
+  "_QPVersion": "0.1.1",
+  "name": "MyMod",
+  "id": "woosterGames.animalCompany",
+  "version": "1.0.0",
+  "packageVersion": 0,
+  "author": "YourName",
+  "description": "Short description",
+  "dependencies": [],
+  "modFiles": ["lib/MyMod.dll"],
+  "libraryFiles": [],
+  "fileCopies": []
+}
